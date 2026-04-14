@@ -1,0 +1,23 @@
+{
+  "name": "nc-pptx-theme",
+  "version": "1.0.0",
+  "description": "NC(NCSOFT) CI 가이드라인 기반 PPTX 테마 및 슬라이드 레이아웃 — 색상, 서체, 8종 레이아웃, react-icons 아이콘 가이드",
+  "author": {
+    "name": "bahamoth"
+  },
+  "homepage": "https://github.com/bahamoth/claude-nc-pptx-theme",
+  "license": "MIT",
+  "keywords": [
+    "pptx",
+    "presentation",
+    "ncsoft",
+    "nc",
+    "theme",
+    "layout",
+    "brand",
+    "ci-guidelines"
+  ],
+  "skills": [
+    "./skills/nc-pptx-theme"
+  ]
+}
