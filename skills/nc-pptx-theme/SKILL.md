@@ -1,11 +1,11 @@
 ---
 name: nc-pptx-theme
-description: "NC(NCSOFT) 브랜드 CI 가이드라인 기반의 PPTX 테마 및 슬라이드 레이아웃 스킬. NC 브랜드 프레젠테이션, 발표자료, 회사 소개 덱, 사업 제안서 등을 만들 때 반드시 사용한다. 사용자가 'NC 스타일', 'NC 브랜드', 'NCSOFT 발표자료', '회사 PPT' 등을 언급하거나, NC 관련 프레젠테이션을 요청하면 이 스킬을 적용한다. pptx 스킬과 theme-factory 스킬을 보완하며, NC 공식 색상 팔레트와 지정 서체(Manrope/Pretendard)를 사용한 슬라이드 생성을 가이드한다."
+description: "NC(구 NCSOFT, 엔씨) CI 가이드라인 2026-08 판 기반의 PPTX 테마 및 슬라이드 레이아웃 스킬. NC 브랜드 프레젠테이션, 발표자료, 회사 소개 덱, 사업 제안서 등을 만들 때 반드시 사용한다. 사용자가 'NC 스타일', 'NC 브랜드', '엔씨 발표자료', 'NCSOFT 발표자료', '회사 PPT' 등을 언급하거나, NC 관련 프레젠테이션을 요청하면 이 스킬을 적용한다. pptx 스킬과 theme-factory 스킬을 보완하며, NC 공식 색상 팔레트와 지정 서체(Manrope/Pretendard)를 사용한 슬라이드 생성을 가이드한다."
 ---
 
 # NC PPTX Theme & Layout
 
-NC(NCSOFT) CI 가이드라인에 기반한 프레젠테이션 테마와 레이아웃 시스템이다. 이 스킬은 `pptx` 스킬(생성/편집 워크플로우)과 `theme-factory` 스킬(범용 테마)을 보완하며, NC 브랜드에 특화된 색상, 서체, 레이아웃 패턴을 제공한다.
+NC(구 NCSOFT) CI 가이드라인(2026-08 판)에 기반한 프레젠테이션 테마와 레이아웃 시스템이다. 색·서체·모티프 값은 조직 디자인 시스템(agent-harness-hub 의 `nc-design-system` 플러그인, 스킬 `nc-design`, NC × Astryx)과 같다. HTML 슬라이드는 그 스킬의 `slides/`·`templates/slide-deck/` 를 쓰고, 네이티브 PPTX(PptxGenJS)만 이 스킬로 만든다. 이 스킬은 `pptx` 스킬(생성/편집 워크플로우)과 `theme-factory` 스킬(범용 테마)을 보완하며, NC 브랜드에 특화된 색상, 서체, 레이아웃 패턴을 제공한다.
 
 ## 사용 시점
 
@@ -32,7 +32,7 @@ NC 색상은 역할별로 나뉜다. 슬라이드를 만들 때 아래 역할에
 | **NC Blue Tint 1** | `0541B4` | 강조 도형, 아이콘 배경, 섹션 번호 accent (배경색으로 사용 금지) |
 | **NC Blue Tint 2** | `5DAAFF` | 차트 보조색, 하이라이트 |
 | **NC Blue Tint 3** | `A0D7FF` | 연한 배경, 카드 배경 |
-| **NC Blue Tint 4** | `005AFF` | 온라인 전용 강조색, 링크/CTA |
+| **NC Blue Tint 4** | `005AFF` | CI 의 온라인 전용 파랑. 조직 디자인 시스템은 강조색으로 Blue Tint 1 을 쓰고 Tint 4 는 쓰지 않는다. 화면 전용 자료에서 의도적으로 강한 파랑이 필요할 때만 |
 
 ### Accent Colors (보조 강조색)
 
@@ -60,11 +60,13 @@ NC 색상은 역할별로 나뉜다. 슬라이드를 만들 때 아래 역할에
 
 | 슬라이드 유형 | 배경 | 제목 텍스트 | 본문 텍스트 | 강조 요소 |
 |--------------|------|-----------|-----------|----------|
-| **타이틀/엔딩** | NC Navy `003569` | White `FFFFFF` | `A0D7FF` | `005AFF` |
+| **타이틀/엔딩** | NC Navy `003569` | White `FFFFFF` | `A0D7FF` | `5DAAFF` |
 | **콘텐츠** | White `FFFFFF` | NC Navy `003569` | Black `000000` | `0541B4` |
-| **섹션 구분** | NC Navy `003569` | White `FFFFFF` | `A0D7FF` | `0541B4` 또는 `005AFF` |
+| **섹션 구분** | NC Navy `003569` | White `FFFFFF` | `A0D7FF` | 섹션 번호 `0541B4`, accent line `5DAAFF` |
 | **데이터/차트** | White `FFFFFF` | `4B5055` | `000000` | NC Navy + Blue Tints |
 | **하이라이트** | `A0D7FF` | NC Navy `003569` | `4B5055` | `003569` |
+
+accent line 색은 배경을 따른다. 흰 배경 위는 Blue Tint 1 `0541B4`, Navy 배경 위는 Blue Tint 2 `5DAAFF` (조직 디자인 시스템 `--color-accent-rule` 의 라이트·다크 값과 같다). Blue Tint 4 `005AFF` 는 쓰지 않는다.
 
 ## 서체 시스템
 
@@ -84,7 +86,7 @@ Manrope과 Pretendard는 같은 pt에서 글리프 크기가 다르다. 한 슬�
 
 - **Manrope 사용 조건**: 슬라이드의 모든 텍스트가 영문+숫자만으로 구성된 경우 (예: 영문 발표자료)
 - **Pretendard 사용 조건**: 한국어가 하나라도 포함된 슬라이드 — 해당 슬라이드의 모든 텍스트(제목, 본문, 숫자, 라벨)를 Pretendard로 통일
-- **같은 슬라이드에서 Manrope과 Pretendard를 혼용하지 않는다** — 저작권 표기(`ⓒ NCSOFT`)처럼 독립된 영문 요소만 예외
+- **같은 슬라이드에서 Manrope과 Pretendard를 혼용하지 않는다** — 저작권 표기(`ⓒ NC Corporation.`)처럼 독립된 영문 요소만 예외
 
 ### 타이포그래피 크기 체계
 
@@ -193,15 +195,16 @@ NC CI의 그래픽 모티프는 CI의 각진(cut-edge) 요소에서 파생된 �
 - 비스듬한 대각선 컷이나 모서리 처리를 통해 시각적 특징을 부여한다
 - 모서리를 기본보다 더 둥글게 만들지 않는다 (각진 방향으로만 변형 가능)
 
-## CI 표기 규칙
+## CI 표기 규칙 (CI 2026-08)
 
 프레젠테이션에 NC 브랜드를 표기할 때:
 
-- 브랜드명은 **NCSOFT** 또는 **NC** (모두 대문자)
-- 한영 혼용 금지 (예: `NC소프트` ✗, `엔씨SOFT` ✗)
-- 저작권: `ⓒ NCSOFT Corporation.` 또는 `ⓒ 2025 NCSOFT Corporation. All Rights Reserved.`
-- CI 로고 최소 크기: 5mm / 15px
-- CI 주변 최소 여백(clear space) 확보
+- 회사명은 **NC**(영문) 또는 **엔씨**(한글)만 쓴다. 2026-08 CI 개정으로 `NCSOFT`·`엔씨소프트` 는 브랜드 표기에서 빠졌다
+- 대소문자 변형과 한영 혼용 금지 (`Nc`, `nc`, `NCsoft`, `엔C`, `N씨`, `앤씨`, `엔시`, `NC소프트` ✗)
+- 저작권은 세 형태만: `ⓒ NC Corporation.` / `ⓒ NC Corporation. All Rights Reserved.` / `ⓒ 2026 NC Corporation.` 연도는 자료를 확정한 해. `ⓒ NCSOFT Corporation.`, `ⓒ NC.`, 전부 대문자 표기는 오용
+- 사내용 자료는 좌하단에 `Confidential` 을 둔다 (CI §6.2)
+- CI 로고 최소 크기 5mm / 15px. clear space 는 CI x-height 한 칸, 파트너 로고 옆은 두 칸. 로고의 회전·변형·재채색·패턴·그림자·외곽선·N 과 C 분리 금지. 로고는 `nc-design` 스킬의 `assets/nc-logo-{navy,white,black}.svg` 를 쓴다
+- 이모지와 느낌표를 쓰지 않는다 (기업 문구 규칙). 게임 마케팅 자료만 예외
 
 ## 필수 폰트 설치
 
@@ -342,4 +345,5 @@ slide.addImage({ data: icon, x: 1, y: 1, w: 0.5, h: 0.5 });
 - Accent 색상은 강조 용도로만 — 배경색으로 사용하지 않는다
 - 모든 슬라이드에 시각 요소(도형, 아이콘, 차트 등)를 포함한다 — 텍스트만 있는 슬라이드는 피한다
 - 타이틀/클로징은 다크(Navy) 배경, 콘텐츠는 라이트(White) 배경 — "샌드위치 구조"
+- 그라데이션 배경, 유리 효과(blur), 튀는 모션은 쓰지 않는다. 평면 색 블록과 각진 모티프가 브랜드다
 - `#`을 hex 색상 앞에 붙이지 않는다 (PptxGenJS 색상 규칙 — 아이콘 SVG 색상은 예외)

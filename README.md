@@ -1,6 +1,8 @@
 # nc-pptx-theme
 
-NC(NCSOFT) CI 가이드라인 기반 PPTX 테마 및 슬라이드 레이아웃 플러그인.
+NC(구 NCSOFT) CI 가이드라인 2026-08 판 기반 PPTX 테마 및 슬라이드 레이아웃 플러그인. 색·서체·모티프 값은 조직 디자인 시스템 [`ncmobilecasual/nc-design-system`](https://github.com/ncmobilecasual/nc-design-system)(NC × Astryx, 스킬 `nc-design`)과 같고, 이 플러그인은 네이티브 PPTX(PptxGenJS) 생성만 맡는다.
+
+2.0.0 (2026-09-15): CI 2026-08 반영 — 회사명 `NC`·`엔씨` 만, 저작권 `ⓒ NC Corporation.`, accent line 은 흰 배경 Blue Tint 1·Navy 배경 Blue Tint 2, `Confidential` 표기. 1.0.0 은 `NCSOFT` 표기와 Blue Tint 4 강조를 쓰는 옛 판이다.
 
 ## Installation
 

@@ -1,7 +1,7 @@
 {
   "name": "nc-pptx-theme",
-  "version": "1.0.0",
-  "description": "NC(NCSOFT) CI 가이드라인 기반 PPTX 테마 및 슬라이드 레이아웃 — 색상, 서체, 8종 레이아웃, react-icons 아이콘 가이드",
+  "version": "2.0.0",
+  "description": "NC(구 NCSOFT) CI 가이드라인 2026-08 판 기반 PPTX 테마 및 슬라이드 레이아웃 — 색상, 서체, 8종 레이아웃, react-icons 아이콘 가이드. 조직 디자인 시스템 nc-design-system 과 같은 토큰",
   "author": {
     "name": "bahamoth"
   },

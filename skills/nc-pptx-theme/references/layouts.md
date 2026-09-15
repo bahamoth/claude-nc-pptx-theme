@@ -36,7 +36,7 @@ NC Navy 풀 배경에 큰 제목. 프레젠테이션의 첫인상을 결정한�
 │   부제 또는 날짜                   │
 │   (16pt Regular Blue Tint 3)     │
 │                                  │
-│                    ⓒ NCSOFT Corp.│
+│                        ⓒ NC Corp.│
 └──────────────────────────────────┘
 ```
 
@@ -61,14 +61,14 @@ function addTitleSlide(pres, { title, subtitle, copyright }) {
     });
   }
 
-  // 좌측 하단 accent line
+  // 좌측 하단 accent line — Navy 배경 위는 Blue Tint 2 (디자인 시스템 --color-accent-rule 다크 값)
   slide.addShape(pres.shapes.RECTANGLE, {
     x: 0.8, y: 4.8, w: 1.5, h: 0.06,
-    fill: { color: "005AFF" },
+    fill: { color: "5DAAFF" },
   });
 
   // 저작권
-  slide.addText(copyright || "ⓒ NCSOFT Corporation.", {
+  slide.addText(copyright || "ⓒ NC Corporation.", {
     x: 6.5, y: 5.0, w: 3.0, h: 0.4,
     fontSize: 10, fontFace: FONT.head,
     color: "5DAAFF", align: "right",
@@ -346,10 +346,10 @@ function addStatsSlide(pres, { title, stats }) {
       autoFit: true, margin: 0,
     });
 
-    // 하단 accent line
+    // 하단 accent line — 흰 배경 위는 Blue Tint 1 (디자인 시스템 --color-accent-rule 라이트 값)
     slide.addShape(pres.shapes.RECTANGLE, {
       x: x + cardW * 0.3, y: 3.45, w: cardW * 0.4, h: 0.04,
-      fill: { color: "005AFF" },
+      fill: { color: "0541B4" },
     });
 
     // 라벨
@@ -410,10 +410,10 @@ function addImageTextSlide(pres, { imagePath, title, body }) {
     color: "003569", valign: "bottom", margin: 0,
   });
 
-  // accent line
+  // accent line — 흰 배경 위는 Blue Tint 1
   slide.addShape(pres.shapes.RECTANGLE, {
     x: 5.3, y: 2.15, w: 1.2, h: 0.04,
-    fill: { color: "005AFF" },
+    fill: { color: "0541B4" },
   });
 
   slide.addText(body, {
@@ -499,7 +499,7 @@ function addQuoteSlide(pres, { quote, author }) {
 │       contact@ncsoft.com         │
 │       (14pt Blue Tint 2)         │
 │                                  │
-│                    ⓒ NCSOFT Corp.│
+│                        ⓒ NC Corp.│
 └──────────────────────────────────┘
 ```
 
@@ -515,10 +515,10 @@ function addClosingSlide(pres, { message, contact, copyright }) {
     color: "FFFFFF", align: "left", valign: "middle",
   });
 
-  // accent line
+  // accent line — Navy 배경 위는 Blue Tint 2
   slide.addShape(pres.shapes.RECTANGLE, {
     x: 0.8, y: 3.2, w: 1.5, h: 0.04,
-    fill: { color: "005AFF" },
+    fill: { color: "5DAAFF" },
   });
 
   // 연락처
@@ -531,7 +531,7 @@ function addClosingSlide(pres, { message, contact, copyright }) {
   }
 
   // 저작권
-  slide.addText(copyright || "ⓒ NCSOFT Corporation. All Rights Reserved.", {
+  slide.addText(copyright || "ⓒ NC Corporation. All Rights Reserved.", {
     x: 5.0, y: 5.0, w: 4.5, h: 0.4,
     fontSize: 10, fontFace: FONT.head,
     color: "5DAAFF", align: "right",
